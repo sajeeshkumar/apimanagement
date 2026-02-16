@@ -1,0 +1,23 @@
+graph TD
+    subgraph "Frontend Layer"
+        Portal[Developer Portal<br/>(React/Vite)]
+    end
+
+    subgraph "Control Plane Layer (Port 9081)"
+        CP[Control Plane Service<br/>(Spring Boot)]
+        DB[(H2 Database)]
+        CP --> DB
+    end
+
+    subgraph "Data Plane Layer (Port 9080)"
+        GW[Data Plane Gateway<br/>(Spring Cloud Gateway)]
+        Redis[(Redis<br/>Rate Limiting)]
+        GW --> Redis
+    end
+
+    Portal -->|Manage APIs| CP
+    Portal -->|Discover APIs| CP
+    
+    Client[External Client] -->|API Requests| GW
+    GW -.->|Sync/Poll| CP
+    GW -->|Proxy| Upstream[Upstream Services]

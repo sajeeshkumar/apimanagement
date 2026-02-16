@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: data-plane
+  cloud:
+    gateway:
+      metrics:
+        enabled: true
+
+apim:
+  control-plane:
+    url: ${CONTROL_PLANE_URL:http://localhost:8082}
+    sync-interval-ms: 10000 # 10 seconds
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: gateway,health,info,metrics
